@@ -3,176 +3,122 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CineFamiliar 🎬</title>
+    <title>Cine Navideño 2026</title>
+    <!-- Tipografías navideñas y modernas -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Truco anti-caché incluido (?v=navidad2026) -->
+    <link rel="stylesheet" href="style.css?v=navidad2026">
 </head>
 
 <body>
+    <!-- Lienzo para la nieve cayendo en el fondo -->
+    <div id="snow-container"></div>
 
-    <!-- Partículas de fondo -->
-    <div class="particles" id="particles"></div>
+    <!-- Barra de foquitos navideños -->
+    <div class="lights-bar">
+        <ul id="lights-list"></ul>
+    </div>
+    
+    <!-- Encabezado con estrellas colgantes -->
+    <header id="header-navidad">
+        <div id="stars-container"></div> 
 
-    <!-- Barra de Navegación -->
-    <nav class="navbar">
-        <div class="logo">🎬 Cine<span>Familiar</span></div>
-        <div class="search-container">
-            <span class="search-icon">🔍</span>
-            <input type="text" id="buscador" placeholder="Buscar película...">
-        </div>
-    </nav>
-
-    <!-- Banner Principal -->
-    <header class="hero">
-        <div class="hero-lights">
-            <div class="light light-1"></div>
-            <div class="light light-2"></div>
-            <div class="light light-3"></div>
-        </div>
-        <div class="film-strip top"></div>
-        <div class="hero-content">
-            <div class="hero-badge">✦ En cartelera ✦</div>
-            <h1>Especial Vacaciones<br><span>de Interciclo</span></h1>
-            <p>Prepara los churros. Observa los horarios,<br>acomódate y disfruta de la función.</p>
-            <div class="hero-decoration">
-                <span></span><span></span><span></span>
+        <div class="header-content">
+            <span class="badge-temporada">✨ Edición Especial 2026 ✨</span>
+            <h1>🎄 Cartelera Navideña 🎅</h1> 
+            <p>Chocolate caliente, luces, familia y las mejores funciones</p>
+            
+            <!-- Buscador integrado con estilo navideño -->
+            <div class="search-box">
+                <input type="text" id="buscador" placeholder="🔍 Buscar película en cartelera...">
             </div>
-        </div>
-        <div class="film-strip bottom"></div>
-        <div class="scroll-hint">
-            <span>Ver cartelera</span>
-            <div class="scroll-arrow">↓</div>
         </div>
     </header>
 
-    <!-- Cartelera -->
-    <main>
-        <div class="section-title">
-            <div class="title-line"></div>
-            <h2>Cartelera</h2>
-            <div class="title-line"></div>
+    <!-- Contenedor Principal de Películas -->
+    <main class="cartelera-container" id="cartelera">
+
+        <div class="movie-card">
+            <div class="img-container">
+                <img src="img/winnie_pooh.jpg" alt="¿Y dónde está el policia?" class="movie-img">
+            </div>
+            <div class="movie-info">
+                <h2>Winnie Pooh Especial Navideño</h2>
+                <span class="time">🕒 Martes 1 DIC - 12:30 PM</span>
+                <p class="description">Es la época más maravillosa del año, pero Conejo sólo descubrirá el verdadero espíritu 
+                    de la época cuando sus amigos hagan resoluciones equivocadas para el año nuevo.</p>
+            </div>
         </div>
 
-        <div class="cartelera-container" id="cartelera">
-
-            <!-- Película 1 -->
-            <div class="movie-card">
-                <div class="card-number">01</div>
-                <div class="img-wrapper">
-                    <img src="img/dragon_ball_super_temp1.jpg" alt="Dragon Ball Super Cap 76" class="movie-img">
-                    <div class="img-overlay">
-                        <div class="overlay-genre">Anime</div>
-                    </div>
-                </div>
-                <div class="movie-info">
-                    <h2>Dragon Ball Super Cap 76</h2>
-                    <span class="time"><span class="time-icon">🕒</span> Cualquier día — <strong>Libre</strong></span>
-                    <p class="description">Sorbet y Tagamo, antiguos miembros de élite del ejército de Freezer, llegan a la Tierra con la intención de resucitar a su líder. Goku y Vegeta tendrán que alcanzar el nivel de auténticos dioses.</p>
-                    <a href="https://dbsullca.com/capitulos/dragon-ball-super-latino/13179" class="action-btn" target="_blank">▶ Ver capítulo</a>
-                </div>
+        <div class="movie-card">
+            <div class="img-container">
+                <img src="img/ramona_y_beezus.jpg" alt="Ramona y Beezus" class="movie-img">
             </div>
-
-            <!-- Película 2 -->
-            <div class="movie-card">
-                <div class="card-number">02</div>
-                <div class="img-wrapper">
-                    <img src="img/toy_story.jpg" alt="Destino final 6" class="movie-img">
-                    <div class="img-overlay">
-                        <div class="overlay-genre">Animación</div>
-                    </div>
-                </div>
-                <div class="movie-info">
-                    <h2>Toy Story</h2>
-                    <span class="time"><span class="time-icon">🕒</span> Hoy — <strong>8:30 AM</strong></span>
-                    <p class="description">Woody, el juguete favorito de Andy, se siente amenazado por la inesperada 
-                        llegada de Buzz Lightyear, el guardián del espacio.</p>
-                    <button class="action-btn trailer-btn" data-trailer-url="https://www.youtube.com/watch?v=4OSPjeWlab0" data-title="Destino final 6">▶ Ver Trailer</button>
-                </div>
+            <div class="movie-info">
+                <h2>Ramona y Beezus</h2>
+                <span class="time">🕒 Miercoles 2 DIC - 1:00 PM</span>
+                <p class="description">Ramona tiene una gran imaginación y una energía ilimitada, lo que mantiene a su hermana mayor, Beezus, al pendiente. Su incontenible sentido de la diversión puede resultar útil cuando las hermanas deben ayudar a salvar la casa de su familia.</p>
             </div>
-
-            <!-- Película 3 -->
-            <div class="movie-card">
-                <div class="card-number">03</div>
-                <div class="img-wrapper">
-                    <img src="img/rey_leon_3.webp" alt="perincesa sapo" class="movie-img">
-                    <div class="img-overlay">
-                        <div class="overlay-genre">Aventura</div>
-                    </div>
-                </div>
-                <div class="movie-info">
-                    <h2>Rey Leon 3</h2>
-                    <span class="time"><span class="time-icon">🕒</span> Hoy — <strong>12:30 PM</strong></span>
-                    <p class="description">Una zarigüeya (Nathan Lane) parlanchina vive muchas aventuras tras hacer 
-                        amistad con un jabalí (Ernie Sabella).</p>
-                    <button class="action-btn trailer-btn" data-trailer-url="https://www.youtube.com/watch?v=EYEVLpnlX-o" data-title="Prrincesa y el sapo">▶ Ver Trailer</button>
-                </div>
-            </div>
-
-            <!-- Película 4 -->
-            <div class="movie-card">
-                <div class="card-number">04</div>
-                <div class="img-wrapper">
-                    <img src="img/bichos.webp" alt="Santa Cláusula 2" class="movie-img">
-                    <div class="img-overlay">
-                        <div class="overlay-genre">Animación</div>
-                    </div>
-                </div>
-                <div class="movie-info">
-                    <h2>Bichos </h2>
-                    <span class="time"><span class="time-icon">🕒</span> Mañana — <strong>8:30 AM</strong></span>
-                    <p class="description">Una hormiga realiza una misión peligrosa para proteger a su colonia de un
-                         ejército de saltamontes terroristas.</p>
-                    <button class="action-btn trailer-btn" data-trailer-url="https://www.youtube.com/watch?v=38wy8FR_8aM" data-title="Monster Uneversity">▶ Ver Trailer</button>
-                </div>
-            </div>
-
-            <!-- Película 5 -->
-            <div class="movie-card">
-                <div class="card-number">05</div>
-                <div class="img-wrapper">
-                    <img src="img/campanita.webp" alt="Una Navidad bien Prendida" class="movie-img">
-                    <div class="img-overlay">
-                        <div class="overlay-genre">Navidad</div>
-                    </div>
-                </div>
-                <div class="movie-info">
-                    <h2>TinkerBell </h2>
-                    <span class="time"><span class="time-icon">🕒</span> Mañana — <strong>12:30 PM</strong></span>
-                    <p class="description">Al llegar al mundo de las hadas, Tinker Bell descubre que su talento es ser artesana/calderera 
-                        (reparar objetos). Sin embargo, al enterarse
-                         de que este talento le impide ir al mundo humano a cambiar las estaciones, intenta aprender las habilidades....</p>
-                    <button class="action-btn trailer-btn" data-trailer-url="https://www.youtube.com/watch?v=xNWSGRD5CzU" data-title="Toy Story 2">▶ Ver Trailer</button>
-                </div>
-            </div>
-
         </div>
+
+        <div class="movie-card">
+            <div class="img-container">
+                <img src="img/mi_pobre_angelito.jfif" alt="Mi pobre angelito" class="movie-img">
+            </div>
+            <div class="movie-info">
+                <h2>Mi pobre angelito</h2>
+                <span class="time">🕒 Miercoles 2 DIC - 6:00 PM</span>
+                <p class="description">Un encantador niño de 8 años desafía a un torpe par de ladrones cuando, accidentalmente, sus padres lo olvidan en casa.</p>
+            </div>
+        </div>
+
+        <div class="movie-card">
+            <div class="img-container">
+                <img src="img/dragon_ball_super_temp1.jpg" alt="Dragon Ball Super Capitulo 28" class="movie-img">
+            </div>
+            <div class="movie-info">
+                <h2>Dragon Ball Super Capitulo 76</h2>
+                <span class="time">🕒 Cualquier día - 0:00 PM</span>
+                <p class="description">Sorbet y Tagamo, antiguos miembros de élite del ejército de Freezer, llegan a la Tierra con la intención de utilizar las Bolas de Dragón para resucitar a su líder y llevar a cabo su venganza contra los Saiyajin. Para poder detenerlos y salvar al mundo, Goku y Vegeta tendrán que alcanzar el nivel de auténticos dioses.</p>
+                <a href="https://sendvid.com/embed/gk0653xr" class="watch-btn" target="_blank">▶ Ver capítulo 28</a>
+            </div>
+        </div>
+
+        <div class="movie-card">
+            <div class="img-container">
+                <img src="img/bebe_suelto.jfif" alt="Cuidado Bebe Suelto" class="movie-img">
+            </div>
+            <div class="movie-info">
+                <h2>Cuidado Bebe Suelto</h2>
+                <span class="time">🕒 Jueves 3 DIC - 1:00 PM</span>
+                <p class="description">El bebé Bink, de nueve meses, demuestra ser más que 
+                    un rival para un trío de torpes secuestradores, escapando y llevando a la banda criminal a una 
+                    hilarante persecución llena de humor.</p>
+            </div>
+        </div>
+
+        <div class="movie-card">
+            <div class="img-container">
+                <img src="img/una_navidad_bien_prendida.jpg" alt="La cadete Kelly" class="movie-img">
+            </div>
+            <div class="movie-info">
+                <h2>LUna Navidad Bien Prendida</h2>
+                <span class="time">🕒 Miércoles 3 - 1:00 PM</span>
+                <p class="description">Un padre suburbano y un entusiasta de la Navidad, enfrenta un problema en su 
+                    ordenada existencia ante la llegada de su nuevo vecino</p>
+            </div>
+        </div>
+
     </main>
 
-    <!-- Modal Trailer -->
-    <div class="modal-overlay" id="trailerModal">
-        <div class="modal-box">
-            <div class="modal-header">
-                <h3 id="modal-title">Trailer</h3>
-                <button class="modal-close" id="modalClose">✕</button>
-            </div>
-            <div class="modal-video-container">
-                <iframe id="trailerFrame" src="" frameborder="0" allowfullscreen
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
-                </iframe>
-            </div>
-        </div>
-    </div>
-
-    <footer>
-        <div class="footer-inner">
-            <div class="footer-logo">🎬 CineFamiliar</div>
-            <p>Proyecto Cine Familiar — Vacaciones 2026</p>
-            <div class="footer-stars">★ ★ ★ ★ ★</div>
-        </div>
+    <!-- Pie de página festivo -->
+    <footer class="footer-navidad">
+        <p>🎄 Felices Fiestas en Familia • Cine en Casa 2026 🎁</p>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=navidad2026"></script>
 </body>
 </html>
